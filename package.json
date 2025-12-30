@@ -1,0 +1,22 @@
+{
+  "name": "projectaigames",
+  "version": "1.0.0",
+  "description": "AI-powered 3D game generator from text prompts",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "keywords": ["game", "3d", "ai", "generator"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "openai": "^4.20.0",
+    "axios": "^1.6.2",
+    "form-data": "^4.0.0"
+  }
+}
+

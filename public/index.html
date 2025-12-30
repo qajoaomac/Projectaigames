@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 3D Game Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 AI 3D Game Generator</h1>
+            <p>Describe your game and watch it come to life!</p>
+        </header>
+
+        <div class="main-content">
+            <div class="prompt-section">
+                <div class="input-group">
+                    <label for="game-prompt">Enter your game idea:</label>
+                    <textarea 
+                        id="game-prompt" 
+                        placeholder="Example: A platformer game with jumping cubes, collectible coins, and enemies to avoid..."
+                        rows="4"
+                    ></textarea>
+                    <button id="generate-btn" class="generate-btn">Generate Game</button>
+                </div>
+                
+                        <div id="loading" class="loading hidden">
+                            <div class="spinner"></div>
+                            <p id="loading-text">Generating your game...</p>
+                            <div id="texture-progress" class="texture-progress hidden">
+                                <p id="texture-status">Generating textures...</p>
+                                <div class="progress-bar">
+                                    <div id="progress-fill" class="progress-fill"></div>
+                                </div>
+                                <p id="texture-estimate" class="texture-estimate">Estimated time: 1-2 minutes</p>
+                            </div>
+                        </div>
+
+                <div id="error" class="error hidden"></div>
+            </div>
+
+            <div class="game-section">
+                <div id="game-container">
+                    <div class="game-placeholder">
+                        <p>👆 Enter a prompt above to generate your 3D game!</p>
+                    </div>
+                </div>
+                
+                <div class="game-controls hidden" id="game-controls">
+                    <div class="controls-info">
+                        <h3>Controls:</h3>
+                        <p><strong>WASD</strong> or <strong>Arrow Keys</strong> - Move</p>
+                        <p><strong>Space</strong> - Jump</p>
+                        <p><strong>Mouse</strong> - Look around</p>
+                        <p id="shoot-control" class="hidden"><strong>Left Click</strong> - Shoot</p>
+                    </div>
+                    <div id="objective-info" class="objective-info hidden"></div>
+                    <button id="reset-btn" class="reset-btn">Reset Game</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-info hidden" id="game-info">
+            <h3>Game: <span id="game-title"></span></h3>
+            <p>Type: <span id="game-type"></span></p>
+            <p>Score: <span id="score">0</span></p>
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="game-engine.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
+
